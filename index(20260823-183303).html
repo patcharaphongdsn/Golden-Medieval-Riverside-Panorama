@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orléans — Extended Events Year 19–36</title>
+  <style>
+    :root{
+      --parchment:#efe0bd;
+      --parchment-2:#f7ecd3;
+      --ink:#2f2419;
+      --brown:#7b4d24;
+      --brown-dark:#4e321d;
+      --gold:#c79b4b;
+      --cream:#fff8e8;
+      --shadow:rgba(34,22,12,.28);
+    }
+
+    *{box-sizing:border-box}
+
+    html,body{
+      margin:0;
+      min-height:100%;
+      color:var(--ink);
+      font-family:"Noto Serif Thai","Th Sarabun New","Tahoma","Georgia",serif;
+    }
+
+    body{
+      min-height:100vh;
+      background-image:url("https://raw.githubusercontent.com/patcharaphongdsn/Golden-Medieval-Riverside-Panorama/refs/heads/main/Golden%20Medieval%20Riverside%20Panorama.png");
+      background-size:cover;
+      background-position:center center;
+      background-attachment:fixed;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      padding:28px 16px 48px;
+      position:relative;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:rgba(76,50,25,.25);
+      pointer-events:none;
+    }
+
+    .app{
+      width:min(980px, 100%);
+      position:relative;
+      z-index:1;
+    }
+
+    .header{
+      text-align:center;
+      margin-bottom:18px;
+      color:#fff8e8;
+      text-shadow:0 2px 10px rgba(40,20,7,.75);
+    }
+
+    .header h1{
+      margin:0;
+      font-size:clamp(28px,4.8vw,56px);
+      letter-spacing:.02em;
+      font-weight:800;
+    }
+
+    .header p{
+      margin:6px 0 0;
+      font-size:clamp(14px,2vw,20px);
+      opacity:.95;
+    }
+
+    .panel{
+      width:min(760px, 100%);
+      margin:0 auto;
+      background:rgba(247,236,211,.92);
+      border:2px solid rgba(78,50,29,.75);
+      border-radius:28px;
+      box-shadow:0 18px 48px rgba(35,20,8,.34);
+      padding:20px clamp(14px,3vw,28px) 24px;
+      backdrop-filter:blur(3px);
+    }
+
+    .year{
+      text-align:center;
+      font-size:clamp(30px,5vw,48px);
+      font-weight:800;
+      color:var(--brown-dark);
+      margin:0 0 6px;
+      letter-spacing:.03em;
+    }
+
+    .phase{
+      text-align:center;
+      margin:0 auto 16px;
+      font-size:15px;
+      font-weight:700;
+      color:var(--brown);
+      border:1px solid rgba(123,77,36,.35);
+      border-radius:999px;
+      width:max-content;
+      max-width:100%;
+      padding:7px 14px;
+      background:rgba(255,248,232,.72);
+    }
+
+    .card-stage{
+      width:min(470px, 86vw);
+      aspect-ratio:1/1;
+      margin:0 auto;
+      perspective:1200px;
+      display:grid;
+      place-items:center;
+    }
+
+    .event-card{
+      width:100%;
+      height:100%;
+      position:relative;
+      transform-style:preserve-3d;
+      border-radius:26px;
+      will-change:transform;
+    }
+
+    .event-card.spinning{
+      animation:spinCard 1.05s cubic-bezier(.22,.7,.22,1);
+    }
+
+    @keyframes spinCard{
+      0%{transform:rotateY(0deg) rotateZ(0deg) scale(1)}
+      30%{transform:rotateY(540deg) rotateZ(-3deg) scale(.92)}
+      65%{transform:rotateY(990deg) rotateZ(2deg) scale(.98)}
+      100%{transform:rotateY(1440deg) rotateZ(0deg) scale(1)}
+    }
+
+    .card-face{
+      position:absolute;
+      inset:0;
+      border-radius:26px;
+      overflow:hidden;
+      border:3px solid var(--brown-dark);
+      background:var(--parchment-2);
+      box-shadow:0 14px 32px var(--shadow);
+      display:grid;
+      place-items:center;
+    }
+
+    .card-face img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+      background:#fff;
+    }
+
+    .card-back{
+      padding:26px;
+      text-align:center;
+      background:
+        url("https://raw.githubusercontent.com/patcharaphongdsn/Golden-Medieval-Riverside-Panorama/refs/heads/main/Golden%20Medieval%20Riverside%20Panorama.png")
+        center/cover no-repeat;
+    }
+
+    .card-back::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:rgba(239,224,189,.84);
+    }
+
+    .back-inner{
+      position:relative;
+      width:100%;
+      height:100%;
+      border:3px solid var(--brown);
+      border-radius:19px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      padding:28px;
+      background:rgba(255,248,232,.56);
+    }
+
+    .back-mark{
+      font-size:clamp(54px,10vw,96px);
+      color:var(--brown);
+      line-height:1;
+      font-weight:900;
+    }
+
+    .back-title{
+      font-size:clamp(24px,5vw,38px);
+      font-weight:800;
+      color:var(--brown-dark);
+    }
+
+    .back-sub{
+      font-size:clamp(13px,2.2vw,18px);
+      line-height:1.5;
+      color:#684523;
+    }
+
+    .controls{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:20px;
+    }
+
+    button{
+      appearance:none;
+      border:0;
+      border-radius:16px;
+      padding:14px 26px;
+      font:inherit;
+      font-weight:800;
+      font-size:18px;
+      cursor:pointer;
+      transition:transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+    }
+
+    button:active{transform:translateY(1px) scale(.99)}
+
+    .draw{
+      color:var(--cream);
+      background:var(--brown-dark);
+      box-shadow:0 8px 18px rgba(55,32,15,.25);
+      min-width:190px;
+    }
+
+    .draw:hover{transform:translateY(-1px)}
+
+    .reset{
+      color:var(--brown-dark);
+      background:rgba(255,248,232,.82);
+      border:1px solid rgba(78,50,29,.35);
+    }
+
+    button:disabled{
+      cursor:not-allowed;
+      opacity:.55;
+      transform:none;
+      box-shadow:none;
+    }
+
+    .progress-wrap{
+      margin-top:20px;
+      padding-top:16px;
+      border-top:1px solid rgba(78,50,29,.25);
+    }
+
+    .progress-labels{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      font-size:13px;
+      font-weight:700;
+      color:#664522;
+      margin-bottom:8px;
+    }
+
+    .progress-track{
+      height:12px;
+      border-radius:999px;
+      background:rgba(78,50,29,.14);
+      overflow:hidden;
+      border:1px solid rgba(78,50,29,.18);
+    }
+
+    .progress-bar{
+      height:100%;
+      width:0%;
+      background:var(--gold);
+      transition:width .35s ease;
+    }
+
+    .history{
+      margin:22px auto 0;
+      width:min(900px,100%);
+      background:rgba(247,236,211,.86);
+      border:1px solid rgba(78,50,29,.55);
+      border-radius:22px;
+      padding:14px;
+      box-shadow:0 12px 30px rgba(35,20,8,.22);
+    }
+
+    .history-title{
+      font-weight:800;
+      color:var(--brown-dark);
+      text-align:center;
+      margin-bottom:10px;
+    }
+
+    .history-grid{
+      display:grid;
+      grid-template-columns:repeat(9,1fr);
+      gap:7px;
+    }
+
+    .year-dot{
+      min-height:42px;
+      border-radius:10px;
+      border:1px solid rgba(78,50,29,.22);
+      background:rgba(255,248,232,.7);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      font-size:11px;
+      font-weight:800;
+      color:#75522d;
+    }
+
+    .year-dot strong{
+      font-size:13px;
+      color:var(--brown-dark);
+    }
+
+    .year-dot.done{
+      background:#ead3a1;
+      border-color:#aa7837;
+    }
+
+    .year-dot.current{
+      outline:3px solid rgba(199,155,75,.55);
+      outline-offset:1px;
+    }
+
+    .note{
+      color:#fff7e7;
+      text-align:center;
+      margin:14px auto 0;
+      text-shadow:0 2px 8px rgba(38,21,7,.75);
+      font-size:13px;
+    }
+
+    @media (max-width:680px){
+      body{padding:16px 10px 34px;background-attachment:scroll}
+      .panel{border-radius:22px;padding:16px 12px 20px}
+      .card-stage{width:min(420px,92vw)}
+      .history-grid{grid-template-columns:repeat(6,1fr)}
+      button{width:100%}
+    }
+
+    @media (max-width:430px){
+      .history-grid{grid-template-columns:repeat(3,1fr)}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .event-card.spinning{animation:none}
+      *{scroll-behavior:auto!important}
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Orléans — Extended Events</h1>
+      <p>สุ่มเหตุการณ์สำหรับปีที่ 19–36 • D → E → F</p>
+    </header>
+
+    <section class="panel">
+      <div class="year" id="yearText">Year 19</div>
+      <div class="phase" id="phaseText">Deck D • เหลือ 6 ใบ</div>
+
+      <div class="card-stage" aria-live="polite">
+        <div class="event-card" id="eventCard">
+          <div class="card-face card-back" id="cardFace">
+            <div class="back-inner">
+              <div class="back-mark">✥</div>
+              <div class="back-title">EVENTS</div>
+              <div class="back-sub">กด “สุ่ม Event” เพื่อเริ่มปีที่ 19</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="draw" id="drawBtn">สุ่ม Event</button>
+        <button class="reset" id="resetBtn">เริ่มเกมใหม่</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-labels">
+          <span id="progressText">0 / 18 Events</span>
+          <span>Year 19 → 36</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="history">
+      <div class="history-title">Event Timeline</div>
+      <div class="history-grid" id="historyGrid"></div>
+    </section>
+
+    <div class="note">แต่ละ Deck จะถูกสับใหม่ทุกครั้งที่เริ่มเกม และไม่มีการ์ดซ้ำภายใน D, E หรือ F</div>
+  </main>
+
+  <script>
+    const RAW_BASE = "https://raw.githubusercontent.com/patcharaphongdsn/Golden-Medieval-Riverside-Panorama/refs/heads/main/";
+
+    const decks = {
+      D: Array.from({length:6}, (_,i) => `D${i+1}.png`),
+      E: Array.from({length:6}, (_,i) => `E${i+1}.png`),
+      F: Array.from({length:6}, (_,i) => `F${i+1}.png`)
+    };
+
+    const phaseOrder = ["D","E","F"];
+    const startYear = 19;
+    const totalEvents = 18;
+
+    const eventCard = document.getElementById("eventCard");
+    const cardFace = document.getElementById("cardFace");
+    const yearText = document.getElementById("yearText");
+    const phaseText = document.getElementById("phaseText");
+    const drawBtn = document.getElementById("drawBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const progressText = document.getElementById("progressText");
+    const progressBar = document.getElementById("progressBar");
+    const historyGrid = document.getElementById("historyGrid");
+
+    let shuffled = {};
+    let currentIndex = 0;
+    let history = [];
+    let isAnimating = false;
+
+    function shuffle(array){
+      const a = [...array];
+      for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i],a[j]]=[a[j],a[i]];
+      }
+      return a;
+    }
+
+    function setupDecks(){
+      shuffled = {
+        D: shuffle(decks.D),
+        E: shuffle(decks.E),
+        F: shuffle(decks.F)
+      };
+    }
+
+    function cardForIndex(index){
+      const phaseIdx = Math.floor(index / 6);
+      const within = index % 6;
+      const phase = phaseOrder[phaseIdx];
+      if(!phase) return null;
+      return {
+        phase,
+        file: shuffled[phase][within],
+        year: startYear + index
+      };
+    }
+
+    function phaseRemaining(){
+      if(currentIndex >= totalEvents) return {phase:"F", remain:0};
+      const phaseIdx = Math.floor(currentIndex / 6);
+      const phase = phaseOrder[phaseIdx];
+      const usedInPhase = currentIndex % 6;
+      return {phase, remain:6-usedInPhase};
+    }
+
+    function updateTimeline(){
+      historyGrid.innerHTML = "";
+      for(let y=19;y<=36;y++){
+        const idx = y-startYear;
+        const div = document.createElement("div");
+        div.className = "year-dot";
+        if(idx < history.length) div.classList.add("done");
+        if(idx === currentIndex && currentIndex < totalEvents) div.classList.add("current");
+
+        const phase = phaseOrder[Math.floor(idx/6)];
+        const label = history[idx] ? history[idx].file.replace(".png","") : phase;
+        div.innerHTML = `<strong>${y}</strong><span>${label}</span>`;
+        historyGrid.appendChild(div);
+      }
+    }
+
+    function updateUI(){
+      if(currentIndex < totalEvents){
+        yearText.textContent = `Year ${startYear + currentIndex}`;
+        const p = phaseRemaining();
+        phaseText.textContent = `Deck ${p.phase} • เหลือ ${p.remain} ใบ`;
+        drawBtn.disabled = false;
+        drawBtn.textContent = currentIndex === 0 ? "สุ่ม Event" : "สุ่มรอบถัดไป";
+      }else{
+        yearText.textContent = "36 Years Complete";
+        phaseText.textContent = "สุ่มครบ D • E • F แล้ว";
+        drawBtn.disabled = true;
+        drawBtn.textContent = "ครบ 36 ปีแล้ว";
+      }
+
+      progressText.textContent = `${history.length} / ${totalEvents} Events`;
+      progressBar.style.width = `${(history.length/totalEvents)*100}%`;
+      updateTimeline();
+    }
+
+    function showCard(data){
+      const img = new Image();
+      img.alt = `${data.phase} Event — Year ${data.year}`;
+      img.src = RAW_BASE + encodeURIComponent(data.file).replace(/%2F/g,"/");
+      img.onload = () => {
+        cardFace.classList.remove("card-back");
+        cardFace.innerHTML = "";
+        cardFace.appendChild(img);
+      };
+      img.onerror = () => {
+        cardFace.classList.remove("card-back");
+        cardFace.innerHTML = `
+          <div class="back-inner">
+            <div class="back-mark">${data.phase}</div>
+            <div class="back-title">${data.file.replace(".png","")}</div>
+            <div class="back-sub">ไม่สามารถโหลดรูปได้<br>ตรวจสอบชื่อไฟล์บน GitHub</div>
+          </div>`;
+      };
+    }
+
+    function drawEvent(){
+      if(isAnimating || currentIndex >= totalEvents) return;
+      isAnimating = true;
+      drawBtn.disabled = true;
+
+      const data = cardForIndex(currentIndex);
+      eventCard.classList.remove("spinning");
+      void eventCard.offsetWidth;
+      eventCard.classList.add("spinning");
+
+      setTimeout(() => showCard(data), 530);
+
+      setTimeout(() => {
+        history.push(data);
+        currentIndex++;
+        eventCard.classList.remove("spinning");
+        isAnimating = false;
+        updateUI();
+      }, 1080);
+    }
+
+    function resetGame(){
+      setupDecks();
+      currentIndex = 0;
+      history = [];
+      isAnimating = false;
+      eventCard.classList.remove("spinning");
+      cardFace.className = "card-face card-back";
+      cardFace.innerHTML = `
+        <div class="back-inner">
+          <div class="back-mark">✥</div>
+          <div class="back-title">EVENTS</div>
+          <div class="back-sub">กด “สุ่ม Event” เพื่อเริ่มปีที่ 19</div>
+        </div>`;
+      updateUI();
+    }
+
+    // Preload all remote cards for smoother reveals.
+    Object.values(decks).flat().forEach(file => {
+      const img = new Image();
+      img.src = RAW_BASE + encodeURIComponent(file).replace(/%2F/g,"/");
+    });
+
+    drawBtn.addEventListener("click", drawEvent);
+    resetBtn.addEventListener("click", resetGame);
+
+    resetGame();
+  </script>
+</body>
+</html>
